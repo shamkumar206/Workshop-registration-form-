@@ -1,0 +1,253 @@
+import React, { useState } from "react";
+
+export default function App() {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    department: "",
+    workshop: "",
+  });
+
+  const [participants, setParticipants] = useState([]);
+  const [message, setMessage] = useState("");
+  const [search, setSearch] = useState("");
+
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    const duplicate = participants.find(
+      (p) => p.email.toLowerCase() === formData.email.toLowerCase()
+    );
+
+    if (duplicate) {
+      setMessage("❌ Participant already registered!");
+      return;
+    }
+
+    setParticipants([...participants, formData]);
+
+    setMessage(
+      `✅ Registration Confirmed for ${formData.name}. Welcome to SRM Workshop!`
+    );
+
+    setFormData({
+      name: "",
+      email: "",
+      phone: "",
+      department: "",
+      workshop: "",
+    });
+  };
+
+  const filteredParticipants = participants.filter((p) =>
+    p.name.toLowerCase().includes(search.toLowerCase())
+  );
+
+  return (
+    <div style={styles.page}>
+      <div style={styles.header}>
+        <img
+          src="https://upload.wikimedia.org/wikipedia/en/thumb/f/f4/SRM_Institute_of_Science_and_Technology_Logo.svg/512px-SRM_Institute_of_Science_and_Technology_Logo.svg.png"
+          alt="SRM Logo"
+          style={styles.logo}
+        />
+        <div>
+          <h1>SRM Institute of Science and Technology</h1>
+          <h3>Workshop Registration & Confirmation App</h3>
+          <p>Chennai, Tamil Nadu</p>
+        </div>
+      </div>
+
+      <div style={styles.card}>
+        <h2>Workshop Registration Form</h2>
+
+        <form onSubmit={handleSubmit}>
+          <input
+            style={styles.input}
+            type="text"
+            name="name"
+            placeholder="Student Name"
+            value={formData.name}
+            onChange={handleChange}
+            required
+          />
+
+          <input
+            style={styles.input}
+            type="email"
+            name="email"
+            placeholder="Email Address"
+            value={formData.email}
+            onChange={handleChange}
+            required
+          />
+
+          <input
+            style={styles.input}
+            type="text"
+            name="phone"
+            placeholder="Phone Number"
+            value={formData.phone}
+            onChange={handleChange}
+            required
+          />
+
+          <input
+            style={styles.input}
+            type="text"
+            name="department"
+            placeholder="Department"
+            value={formData.department}
+            onChange={handleChange}
+            required
+          />
+
+          <select
+            style={styles.input}
+            name="workshop"
+            value={formData.workshop}
+            onChange={handleChange}
+            required
+          >
+            <option value="">Select Workshop</option>
+            <option>React Development</option>
+            <option>Artificial Intelligence</option>
+            <option>Cloud Computing</option>
+            <option>Cyber Security</option>
+            <option>Data Science</option>
+            <option>Machine Learning</option>
+          </select>
+
+          <button style={styles.button} type="submit">
+            Register Now
+          </button>
+        </form>
+
+        {message && <div style={styles.message}>{message}</div>}
+      </div>
+
+      <div style={styles.card}>
+        <h2>Workshop Details</h2>
+        <p><b>Venue:</b> SRM University Auditorium</p>
+        <p><b>Date:</b> 25 June 2026</p>
+        <p><b>Time:</b> 9:00 AM - 4:00 PM</p>
+        <p><b>Certificate:</b> Provided to all Participants</p>
+        <p><b>Total Registrations:</b> {participants.length}</p>
+      </div>
+
+      <div style={styles.card}>
+        <h2>Search Participant</h2>
+
+        <input
+          style={styles.input}
+          type="text"
+          placeholder="Search by Name..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
+      </div>
+
+      <div style={styles.card}>
+        <h2>Registered Participants</h2>
+
+        {filteredParticipants.length === 0 ? (
+          <p>No registrations found.</p>
+        ) : (
+          <table style={styles.table}>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Department</th>
+                <th>Workshop</th>
+              </tr>
+            </thead>
+            <tbody>
+              {filteredParticipants.map((p, index) => (
+                <tr key={index}>
+                  <td>{p.name}</td>
+                  <td>{p.email}</td>
+                  <td>{p.department}</td>
+                  <td>{p.workshop}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </div>
+
+      <div style={styles.footer}>
+        © 2026 SRM Institute of Science and Technology | Workshop Management System
+      </div>
+    </div>
+  );
+}
+
+const styles = {
+  page: {
+    background: "linear-gradient(135deg,#4b0082,#7b1fff)",
+    minHeight: "100vh",
+    padding: "20px",
+    fontFamily: "Arial",
+  },
+  header: {
+    background: "#fff",
+    padding: "20px",
+    borderRadius: "12px",
+    display: "flex",
+    gap: "20px",
+    alignItems: "center",
+    marginBottom: "20px",
+  },
+  logo: {
+    width: "100px",
+  },
+  card: {
+    background: "#f4efff",
+    padding: "20px",
+    borderRadius: "12px",
+    marginBottom: "20px",
+  },
+  input: {
+    width: "100%",
+    padding: "12px",
+    margin: "8px 0",
+    borderRadius: "6px",
+    border: "1px solid #ccc",
+  },
+  button: {
+    width: "100%",
+    padding: "12px",
+    background: "#4b0082",
+    color: "#fff",
+    border: "none",
+    borderRadius: "6px",
+    cursor: "pointer",
+    fontSize: "16px",
+  },
+  message: {
+    marginTop: "15px",
+    padding: "10px",
+    background: "#fff",
+    borderRadius: "6px",
+    fontWeight: "bold",
+  },
+  table: {
+    width: "100%",
+    borderCollapse: "collapse",
+  },
+  footer: {
+    textAlign: "center",
+    color: "white",
+    marginTop: "20px",
+    fontWeight: "bold",
+  },
+};
